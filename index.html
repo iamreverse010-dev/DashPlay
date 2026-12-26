@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DashPlay</title>
+  <meta
+    name="description"
+    content="Euro Truck Simulator 2, TruckersMP, HaulMP ve WayTruckers gibi sunucularda uyumlu tarzı Air Control, Egzoz Açma/Kapama ve Otopilot kontrol uygulaması. Yapımcı: ByReverse."
+  />
+  <meta name="theme-color" content="#070B12" />
+  <link rel="icon" type="image/png" href="assets/dashplay_icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="DashPlay Ana Sayfa">
+        <img src="assets/dashplay_icon.png" alt="DashPlay ikon" class="brand-icon" />
+        <span class="brand-wordmark">Dash<span>Play</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Ana menü">
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#onizleme">Önizleme</a>
+        <a href="#kurulum">Kurulum</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Temayı değiştir" title="Aydınlık / Karanlık Tema">
+          <svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="ico-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a
+          class="btn btn-primary btn-sm js-download"
+          href="https://gitlab.com/dashplayets/dashplay/-/raw/main/DashPlay_Kurulum.exe"
+          target="_blank"
+          rel="noopener"
+        >
+          İndir
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menü">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#onizleme">Önizleme</a>
+      <a href="#kurulum">Kurulum</a>
+      <a href="https://discord.gg/gkV3EahpdT" target="_blank" rel="noopener">Discord Topluluğu</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>
+            Tırının kontrolü<br />
+            <span class="text-gradient">tek dokunuşla</span> solunda.
+          </h1>
+          <p class="hero-lead">
+            Euro Truck Simulator 2 için CarPlay tarzı havalı süspansiyon (Air Control),
+            tek tuş egzoz açma/kapama ve canlı 3D şerit görünümlü otopilot paneli.
+          </p>
+
+          <div class="hero-cta">
+            <a
+              class="btn btn-primary btn-lg js-download"
+              href="https://gitlab.com/dashplayets/dashplay/-/raw/main/DashPlay_Kurulum.exe"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12"></path>
+                <path d="m7 10 5 5 5-5"></path>
+                <path d="M5 21h14"></path>
+              </svg>
+              Ücretsiz İndir
+            </a>
+            <a
+              class="btn btn-ghost btn-lg"
+              href="https://discord.gg/gkV3EahpdT"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor">
+                <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+              </svg>
+              Discord'a Katıl
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span><strong>Windows 10/11</strong> 64-bit</span>
+            <span class="dot-sep">•</span>
+            <span class="js-size-meta">45.0 MB</span>
+            <span class="dot-sep">•</span>
+            <span>Otomatik Güncelleme</span>
+            <span class="dot-sep">•</span>
+            <span>Yapımcı: <strong>ByReverse</strong></span>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE AIR CONTROL STAGE -->
+        <div class="hero-stage">
+          <div class="stage-card">
+            <div class="stage-top">
+              <div class="stage-brand">
+                <img src="assets/dashplay_icon.png" alt="" />
+                <div>
+                  <strong>DashPlay Air Control</strong>
+                  <span id="demoExhaustLine">Egzoz aktif • Volvo FH5</span>
+                </div>
+              </div>
+              <span class="status-pill" id="demoAirBadge">9.5 BAR</span>
+            </div>
+
+            <div class="truck-viewport">
+              <div class="truck-glow" aria-hidden="true"></div>
+              <div class="truck-rig is-rest" id="truckRig">
+                <img src="assets/dashplay_truck.png" alt="DashPlay tır önizleme" class="truck-layer truck-rest" />
+                <div class="truck-well well-front" aria-hidden="true"></div>
+                <div class="truck-well well-rear" aria-hidden="true"></div>
+                <div class="truck-body-wrap" id="truckBodyWrap">
+                  <img src="assets/dashplay_truck_body.png" alt="" class="truck-layer truck-body" />
+                </div>
+                <img src="assets/dashplay_truck_wheels.png" alt="" class="truck-layer truck-wheels" />
+                <div class="exhaust-smoke" id="exhaustSmoke" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="road-line" aria-hidden="true"></div>
+            </div>
+
+            <div class="preset-row" role="group" aria-label="Hızlı süspansiyon modları">
+              <button type="button" class="preset-btn" data-front="-5" data-rear="-5">Basık</button>
+              <button type="button" class="preset-btn active" data-front="0" data-rear="0">Standart</button>
+              <button type="button" class="preset-btn" data-front="-4" data-rear="2">Kafa Basık</button>
+              <button type="button" class="preset-btn" data-front="5" data-rear="5">Yüksek</button>
+            </div>
+
+            <div class="slider-grid">
+              <label class="axle-control">
+                <div class="axle-head">
+                  <span>Ön Aks</span>
+                  <strong id="frontVal">0 cm</strong>
+                </div>
+                <input type="range" id="frontSlider" min="-5" max="5" step="1" value="0" />
+              </label>
+              <label class="axle-control">
+                <div class="axle-head">
+                  <span>Arka Aks</span>
+                  <strong id="rearVal">0 cm</strong>
+                </div>
+                <input type="range" id="rearSlider" min="-5" max="5" step="1" value="0" />
+              </label>
+            </div>
+
+            <div class="stage-exhaust-bar">
+              <span>Egzoz Valfi</span>
+              <div class="seg-toggle">
+                <button type="button" class="seg-btn active" id="exOnBtn">Açık</button>
+                <button type="button" class="seg-btn" id="exOffBtn">Kapalı</button>
+              </div>
+            </div>
+          </div>
+          <p class="stage-caption">Canlı demo: Kaydırıcıları hareket ettir veya mod seç — tır anında tepki verir.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPATIBILITY STRIP -->
+    <section class="compat-strip">
+      <div class="container compat-inner">
+        <div class="compat-item">
+          <span class="compat-num">01</span>
+          <span>Euro Truck Simulator 2</span>
+        </div>
+        <div class="compat-item">
+          <span class="compat-num">02</span>
+          <span>Online Uyumlu</span>
+        </div>
+        <div class="compat-item">
+          <span class="compat-num">03</span>
+          <span>HaulMP (Air &amp; Egzoz)</span>
+        </div>
+        <div class="compat-item">
+          <span class="compat-num">04</span>
+          <span>Tek Dosya Kurulum</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="ozellikler">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Özellikler</span>
+          <h2>Sürüşü bozmadan tüm kontrol elinin altında</h2>
+          <p>
+            Klavye tuşlarıyla uğraşmadan, odağını oyundan ayırmadan süspansiyon, egzoz ve otopilotu yönet.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v18"></path>
+                <path d="m8 7 4-4 4 4"></path>
+                <path d="m8 17 4 4 4-4"></path>
+              </svg>
+            </div>
+            <h3>Air Control Kumandası</h3>
+            <p>
+              Ön ve arka aksı ayrı ayrı ya da tek merkezden ayarla. Basık, Standart,
+              Kafa Basık ve Yüksek hazır modlarıyla saniyeler içinde şasi ayarla.
+            </p>
+            <ul class="feature-list">
+              <li>SDK doğrudan bağlantı (<code>scs_sdk_controller</code>)</li>
+              <li>Canlı hava basıncı ve motor çalışıyor kontrolü</li>
+              <li>Tuş ataması gerektirmeyen tak-çalıştır yapı</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 14h6l3-5 4 10 3-5h2"></path>
+              </svg>
+            </div>
+            <h3>Egzoz Açma / Kapama</h3>
+            <p>
+              TS-FMOD v2 ile tek dokunuşta açık egzozdan orijinal sessiz sürüşe geç.
+              Tek tıra özel atanmış ses paketlerini de aktif tıra otomatik uyarlar.
+            </p>
+            <ul class="feature-list">
+              <li>Hazır TS-FMOD v2 eklentisi kurulu gelir</li>
+              <li>Aktif tır marka/model bilgisini gösterir</li>
+              <li>Orijinal ayar yedeğini ve sesini korur</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 12 4.5 9.5M12 12l7.5-2.5M12 12v9"></path>
+              </svg>
+            </div>
+            <h3>Otopilot &amp; 3D Görünüm</h3>
+            <p>
+              Tek butonla otopilotu başlat ve kapat. Canlı 3D şerit, dönemeç,
+              önündeki araç ve bölge hız sınırı takibi doğrudan sol panelde.
+            </p>
+            <ul class="feature-list">
+              <li>Arka planda çalışan temiz tek buton akışı</li>
+              <li>İsteğe bağlı bölge hız sınırına sabitleme</li>
+              <li>Gerçek yol ve kavşak şerit çizimi</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREVIEW TABS -->
+    <section class="section section-alt" id="onizleme">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Arayüz</span>
+          <h2>Sade, hızlı ve oyun içi sürüşe hazır</h2>
+          <p>Sekmelere tıklayarak DashPlay'in üç ana ekranını incele.</p>
+        </div>
+
+        <div class="preview-tabs" role="tablist">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="air">Air &amp; Tır Paneli</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="autopilot">Otopilot Ekranı</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="settings">Ayarlar &amp; Kısayollar</button>
+        </div>
+
+        <div class="preview-shell">
+          <div class="preview-pane active" data-pane="air">
+            <div class="preview-copy">
+              <h3>Sol kenardan kayarak açılan CarPlay panel</h3>
+              <p>
+                Oyunun üzerine şık bir cam panel olarak gelir ve pencere odağını çalmaz.
+                Tırının ön/arka yüksekliğini, hazır modları ve egzoz valfini anlık yönetebilirsin.
+              </p>
+              <ul class="check-list">
+                <li>Ön / Arka aks bağımsız veya ortak mod</li>
+                <li>Çift dokunuş veya basılı tutarak hassas ayar</li>
+                <li>Egzoz açık/kapalı yanında aktif tır bilgisi</li>
+              </ul>
+            </div>
+            <div class="mock-phone">
+              <div class="mp-head">
+                <span class="mp-title">Dash<span>Play</span></span>
+                <span class="mp-bar">9.5 bar</span>
+              </div>
+              <div class="mp-truck-box">
+                <img src="assets/dashplay_truck.png" alt="Air panel önizleme" />
+              </div>
+              <div class="mp-pills">
+                <span>Basık</span><span class="on">Standart</span><span>Kafa</span><span>Yüksek</span>
+              </div>
+              <div class="mp-row">
+                <span>Egzoz aktif • Volvo FH5</span>
+                <span class="mp-badge">AÇIK</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-pane" data-pane="autopilot">
+            <div class="preview-copy">
+              <h3>Tek butonla başlat, tek butonla kapat</h3>
+              <p>
+                Karmaşık eklenti pencereleriyle uğraşma. DashPlay arka planda gerekli
+                sürücüleri hazırlar, canlı 3D yolda hem normal şeritleri hem kavşakları net gösterir.
+              </p>
+              <ul class="check-list">
+                <li>Açılışta kendini zorla başlatmaz; yalnızca sen tıklayınca çalışır</li>
+                <li>Hız sınırı ayarı otopilotu kendiliğinden tetiklemez</li>
+                <li>Kapat dediğinde direksiyon ve gaz kontrolü anında bırakılır</li>
+              </ul>
+            </div>
+            <div class="mock-phone mock-ap">
+              <div class="mp-head">
+                <span class="mp-title">Otopilot</span>
+              </div>
+              <div class="mp-ap-btn">Otopilotu Kapat</div>
+              <div class="mp-road-view" aria-hidden="true">
+                <div class="mp-hud-speed"><strong>80</strong><span>km/sa</span></div>
+                <div class="mp-hud-limit">80</div>
+                <div class="mp-lane-scene">
+                  <div class="lane-edge lane-left"></div>
+                  <div class="lane-dash lane-d1"></div>
+                  <div class="lane-dash lane-d2"></div>
+                  <div class="lane-edge lane-right"></div>
+                  <div class="lane-path"></div>
+                  <div class="lane-car"></div>
+                  <div class="lane-truck"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-pane" data-pane="settings">
+            <div class="preview-copy">
+              <h3>Ana ekran ve sol panel birebir senkron</h3>
+              <p>
+                Ana masaüstü penceresindeki tüm ayarlar sol panelde de yer alır.
+                Aç/kapat kısayolu, imleç tuşu ve hız sınırı seçeneği anında eşitlenir.
+              </p>
+              <ul class="check-list">
+                <li>Sol panel aç/kapat tuşunu tek tıkla değiştir (varsayılan: F8)</li>
+                <li>İmleç tutma tuşunu klavye veya fare yan tuşuna ata</li>
+                <li>Açılışta paneli açık/kapalı başlatma tercihi</li>
+              </ul>
+            </div>
+            <div class="mock-phone">
+              <div class="mp-head">
+                <span class="mp-title">Ayarlar</span>
+                <span class="mp-pill-dim">v1.0.0</span>
+              </div>
+              <div class="mp-setting"><span>Bölge hız sınırına sabitle</span><i class="sw on"></i></div>
+              <div class="mp-setting"><span>Sol kenarda tutamaç göster</span><i class="sw"></i></div>
+              <div class="mp-setting"><span>CarPlay yuvarlak imleci</span><i class="sw on"></i></div>
+              <div class="mp-setting"><span>Açılışta sol panel açık</span><i class="sw on"></i></div>
+              <div class="mp-setting key-row"><span>İmleç Tuşu</span><kbd>Sol Alt</kbd></div>
+              <div class="mp-setting key-row"><span>Panel Aç/Kapat</span><kbd>F8</kbd></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALL STEPS -->
+    <section class="section" id="kurulum">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Kurulum</span>
+          <h2>3 adımda yola çık</h2>
+          <p>Python ya da karmaşık ek kurulum gerekmez — her şey tek bir kurulum dosyasında.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3>Kurulumu İndir</h3>
+            <p>Aşağıdaki butondan <code>DashPlay_Kurulum.exe</code> dosyasını indir ve çalıştır.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3>Otomatik Kurulsun</h3>
+            <p>ETS 2 kapalıyken kurulumu başlat; Air Control SDK, TS-FMOD v2 ve otopilot bileşenleri hazırlanır.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3>Oyuna Gir &amp; F8'e Bas</h3>
+            <p>ETS 2'ye gir ve <strong>F8</strong> ile paneli aç. Egzoz sesi için kendi <code>.bank</code> dosyanı eklemeyi unutma.</p>
+          </div>
+        </div>
+
+        <div class="download-banner">
+          <div>
+            <h3>DashPlay <span class="js-version-badge">v1.0.0</span> indirmeye hazır</h3>
+            <p>Windows 10/11 (64-bit) • <span class="js-size-meta">45.0 MB</span> • SHA-256 doğrulamalı güncelleme desteği</p>
+          </div>
+          <a
+            class="btn btn-primary btn-lg js-download"
+            href="https://gitlab.com/dashplayets/dashplay/-/raw/main/DashPlay_Kurulum.exe"
+            target="_blank"
+            rel="noopener"
+          >
+            DashPlay_Kurulum.exe İndir
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/dashplay_icon.png" alt="DashPlay" class="brand-icon" />
+        <div>
+          <strong class="brand-wordmark">Dash<span>Play</span></strong>
+          <p>Yapımcı: <strong>ByReverse</strong> • © <span id="year">2026</span> DashPlay</p>
+        </div>
+      </div>
+
+      <div class="social-links" aria-label="Sosyal medya">
+        <a href="https://discord.gg/gkV3EahpdT" target="_blank" rel="noopener" class="social-btn" aria-label="Discord">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
+          </svg>
+          Discord
+        </a>
+        <a href="https://www.youtube.com/@dashplayets" target="_blank" rel="noopener" class="social-btn" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="5" width="20" height="14" rx="4"></rect>
+            <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"></polygon>
+          </svg>
+          YouTube
+        </a>
+        <a href="https://www.instagram.com/dashplayets/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+          </svg>
+          Instagram
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
